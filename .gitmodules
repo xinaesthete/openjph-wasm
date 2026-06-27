@@ -1,0 +1,3 @@
+[submodule "third_party/OpenJPH"]
+	path = third_party/OpenJPH
+	url = https://github.com/aous72/OpenJPH.git
