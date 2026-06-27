@@ -1,6 +1,6 @@
 {
   "name": "openjph-wasm",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "WebAssembly build of OpenJPH (HTJ2K / JPEG 2000 Part 15) with full multi-component encode and decode.",
   "type": "module",
   "main": "dist/index.js",
