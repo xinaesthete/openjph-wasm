@@ -1,7 +1,10 @@
 name: Release
 
-# Publishes to npm when a version tag is pushed. Create the tag with
+# Stages a release on npm when a version tag is pushed. Create the tag with
 # `npm version patch|minor|major` on main, then `git push --follow-tags`.
+# The trusted publisher only allows staging: the version stays hidden until a
+# maintainer runs `npm stage approve <id>` (with 2FA). Then publish the draft
+# GitHub release this workflow creates.
 on:
   push:
     tags: ["v*"]
@@ -42,9 +45,22 @@ jobs:
 
       # Already built and tested above, so skip prepublishOnly's rebuild.
       # No token: authenticates via npm trusted publishing (OIDC).
-      - run: npm publish --ignore-scripts
+      - name: Stage on npm (awaits maintainer approval)
+        run: |
+          set -o pipefail
+          npm stage publish --ignore-scripts 2>&1 | tee stage.log
+          {
+            echo "### Staged ${GITHUB_REF_NAME} on npm"
+            echo
+            echo "Approve with \`npm stage list openjph-wasm\` then \`npm stage approve <id>\` (2FA),"
+            echo "then publish the draft GitHub release."
+            echo
+            echo '```'
+            cat stage.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: GitHub release with changelog notes
+      - name: Draft GitHub release with changelog notes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -54,4 +70,4 @@ jobs:
             on && /^## / { exit }
             on { print }
           ' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --draft
