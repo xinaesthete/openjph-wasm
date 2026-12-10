@@ -47,6 +47,29 @@ const img = await decode(codestream);
 reversible 5/3 transform; pass `{ reversible: false, quality }` for irreversible
 9/7.
 
+`openjphVersion` (exported) reports the OpenJPH version the package was built
+from; `CHANGELOG.md` lists it for every release.
+
+## Releasing
+
+Versions follow semver for **this package's API**, independent of OpenJPH's
+numbering: an OpenJPH bump with no API change is a patch; new options are a
+minor. Builds use a pinned `emscripten/emsdk` image (see `build.sh`) so a given
+commit always produces the same wasm.
+
+1. Land changes on `main` with entries under `## Unreleased` in `CHANGELOG.md`.
+2. On an up-to-date, clean `main`:
+   ```bash
+   npm version patch   # or minor / major
+   git push --follow-tags
+   ```
+   `npm version` bumps `package.json` + lockfile, moves the Unreleased entries
+   under the new version (refusing if there are none), commits, and tags `vX.Y.Z`.
+3. The tag triggers `.github/workflows/release.yml`, which builds, tests and
+   publishes to npm with provenance, then creates a GitHub release from the
+   changelog. Publishing from a laptop is deliberately not supported
+   (`publishConfig.provenance` requires CI).
+
 ## License
 
 BSD-2-Clause, matching OpenJPH. See `LICENSE`.
