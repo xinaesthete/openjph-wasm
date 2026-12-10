@@ -10,9 +10,15 @@ if [ ! -f third_party/OpenJPH/CMakeLists.txt ]; then
   exit 1
 fi
 
+# Pinned for reproducible builds: the same commit must always produce the same
+# wasm. Bump deliberately (and note it in CHANGELOG.md); override for testing
+# with EMSDK_IMAGE=emscripten/emsdk:<version> ./build.sh
+EMSDK_IMAGE="${EMSDK_IMAGE:-emscripten/emsdk:7.0.4@sha256:b464d7ebaa6bd9998343abb6d79151d7c4ad3ed652113dccb3d4bd33fe2b8f8d}"
+echo "Using $EMSDK_IMAGE"
+
 mkdir -p dist/wasm
 
-docker run --rm -e HOME=/tmp -v "$PWD":/work -w /work emscripten/emsdk bash -lc '
+docker run --rm -e HOME=/tmp -v "$PWD":/work -w /work "$EMSDK_IMAGE" bash -lc '
   set -e
   # Baseline (no SIMD) build — broadest compatibility. The .mjs references
   # libopenjph.wasm by name, so keep the original filenames.

@@ -1,6 +1,8 @@
 // openjph-wasm: typed wrapper around the OpenJPH Emscripten module.
 // Provides multi-component HTJ2K (JPEG 2000 Part 15) encode + decode.
 
+export { openjphVersion } from "./openjph_version.js";
+
 export type Dtype = "uint8" | "int8" | "uint16" | "int16" | "int32";
 
 export interface DecodedImage {
