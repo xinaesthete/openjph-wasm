@@ -66,8 +66,15 @@ commit always produces the same wasm.
    `npm version` bumps `package.json` + lockfile, moves the Unreleased entries
    under the new version (refusing if there are none), commits, and tags `vX.Y.Z`.
 3. The tag triggers `.github/workflows/release.yml`, which builds, tests and
-   publishes to npm with provenance, then creates a GitHub release from the
-   changelog. Publishing from a laptop is deliberately not supported
+   **stages** the release on npm with provenance, and drafts a GitHub release
+   from the changelog.
+4. Approve it (needs 2FA and npm 11 with `npm stage`, e.g. 11.19.1, which needs Node ≥ 20.17):
+   ```bash
+   npm stage list openjph-wasm
+   npm stage approve <id>
+   ```
+   then publish the draft GitHub release. Publishing from a laptop is
+   deliberately not supported
    (`publishConfig.provenance` requires CI).
 
 ## License
