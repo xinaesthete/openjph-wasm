@@ -6,6 +6,8 @@ See "Releasing" in the README for how entries move from Unreleased to a version.
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-10
+
 - Update bundled OpenJPH 0.30.1 → **0.33.0**. Picks up upstream security
   fixes (CVE-2026-111151; NLT marker parsing overflow and uninitialised reads;
   DFS-lookup null dereference) and graceful decoding of truncated codestreams.
