@@ -11,7 +11,7 @@ const check = process.argv.includes("--check");
 const version = process.env.npm_package_version;
 if (!version) throw new Error("changelog-release: run via `npm version`");
 
-const text = readFileSync(path, "utf8");
+const text = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 const m = text.match(/^## Unreleased\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
 if (!m) throw new Error("changelog-release: no '## Unreleased' section in CHANGELOG.md");
 if (!m[1].trim()) {
