@@ -11,7 +11,7 @@ The widely-used `@cornerstonejs/codec-openjph` npm package is a frozen wrapper
 (~2 years stale at the time of writing) that **cannot round-trip independent
 multi-component data**: it silently keeps component 0 and replicates it across
 all output components, losing planes 1..N. That is a limitation of *that
-wrapper*, not of OpenJPH — current OpenJPH (0.30.x, very actively developed)
+wrapper*, not of OpenJPH — current OpenJPH (0.33.x, very actively developed)
 decodes multi-component data correctly.
 
 `openjph-wasm` builds OpenJPH's current source itself, adds an encode wrapper,
